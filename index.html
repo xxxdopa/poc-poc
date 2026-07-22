@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silent Download PoC</title>
+    <style>
+        body { font-family: Arial; padding: 40px; max-width: 600px; margin: 0 auto; }
+        .btn {
+            display: inline-block;
+            background: #0366d6;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .warning { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; }
+        .red { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h1>🔴 Silent Download Vulnerability</h1>
+    
+    <p>Click the link below - <span class="red">no warning</span> will appear:</p>
+    
+    <a href="payload.sh" download="test" class="btn">
+        ⬇️ Download update.sh
+    </a>
+    
+    <div class="warning">
+        <strong>⚠️ Issue:</strong> Browser downloads .sh file without any security warning
+    </div>
+    
+    <h3>📋 Steps to Reproduce:</h3>
+    <ol>
+        <li>Click the download button above</li>
+        <li>Observe: File downloads <strong>immediately</strong> with <strong>NO WARNING</strong></li>
+        <li>Run: <code>chmod +x update.sh && ./update.sh</code></li>
+        <li>💥 <strong>Calculator pops up</strong> (RCE demonstration)</li>
+    </ol>
+    
+    <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin-top: 20px;">
+        <strong>Impact:</strong>
+        <ul>
+            <li>Remote Code Execution (RCE)</li>
+            <li>Perfect for phishing attacks</li>
+            <li>Users can be tricked into running malicious scripts</li>
+        </ul>
+    </div>
+</body>
+</html>
